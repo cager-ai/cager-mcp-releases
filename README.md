@@ -10,13 +10,13 @@ curl -fsSL https://raw.githubusercontent.com/necto-technologies/cager-mcp-releas
 ```
 
 `install.sh` downloads `cager-mcp-<target>` and `SHA256SUMS` from the latest release, checks the checksum and installs
-to `~/.local/bin`. Pin a version with `CAGER_MCP_VERSION=v0.5.0`.
+to `~/.local/bin`. Pin a version with `CAGER_MCP_VERSION=v0.5.1`.
 `cager-mcp --version` prints the installed version.
 
 ## Verify the signature
 
 `SHA256SUMS` is signed keylessly with cosign by the release workflow of necto-technologies/necto-mcp. Set `TAG` to the
-release you downloaded (for example `v0.5.0`):
+release you downloaded (for example `v0.5.1`):
 
 ```sh
 cosign verify-blob --bundle SHA256SUMS.bundle \
