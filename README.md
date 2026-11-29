@@ -10,16 +10,18 @@ curl -fsSL https://raw.githubusercontent.com/necto-technologies/cager-mcp-releas
 ```
 
 `install.sh` downloads `cager-mcp-<target>` and `SHA256SUMS` from the latest release, checks the checksum and installs
-to `~/.local/bin`. Pin a version with `CAGER_MCP_VERSION=v0.3.0`.
+to `~/.local/bin`. Pin a version with `CAGER_MCP_VERSION=v0.4.1`.
+`cager-mcp --version` prints the installed version.
 
 ## Verify the signature
 
-`SHA256SUMS` is signed keylessly with cosign by the release workflow of necto-technologies/necto-mcp:
+`SHA256SUMS` is signed keylessly with cosign by the release workflow of necto-technologies/necto-mcp. Set `TAG` to the
+release you downloaded (for example `v0.4.1`):
 
 ```sh
 cosign verify-blob --bundle SHA256SUMS.bundle \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/necto-technologies/necto-mcp/.github/workflows/release.yml@refs/tags/v0.3.0 \
+  --certificate-identity https://github.com/necto-technologies/necto-mcp/.github/workflows/release.yml@refs/tags/$TAG \
   SHA256SUMS
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
@@ -37,7 +39,12 @@ mkdir my-agent && cd my-agent
 curl -fsSL https://codeload.github.com/necto-technologies/cager-mcp-releases/tar.gz/main | tar -xz --strip-components=3 cager-mcp-releases-main/templates/python-agent
 ```
 
-Its `CLAUDE.md` tells Claude Code how to keep it pushable. Then ask Claude Code to sign in to Cager and push it;
-approve the release in the Cager console and run it there.
+Its `CLAUDE.md` tells Claude Code how to keep it pushable. Then, in Claude Code:
+
+1. Ask it to sign in to Cager to push (it shows a code and a link to `https://dev.cager.ai/device`; approve there, then
+   tell it you approved), and to push the directory.
+2. In the console (https://dev.cager.ai, **Agent library**), press **Deploy** on the version, then **Approve**.
+3. Ask it to sign in to Cager to run and read runs, then to start a run of your agent in dev and read it until it
+   finishes. Logs and signed evidence are in the console.
 
 Free to install and use with Cager; redistribution and modification are not permitted.
