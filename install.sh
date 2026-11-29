@@ -8,7 +8,7 @@
 # checks it is in README.md.
 #
 # Settings (environment):
-#   CAGER_MCP_VERSION   a tag such as v0.4.2 (default: the latest release)
+#   CAGER_MCP_VERSION   a tag such as v0.5.0 (default: the latest release)
 #   CAGER_MCP_BIN_DIR   where to install (default: ~/.local/bin)
 #   CAGER_MCP_BASE_URL  where the release assets are (default: the GitHub release of CAGER_MCP_VERSION)
 set -eu
