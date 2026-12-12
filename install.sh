@@ -1,19 +1,8 @@
 #!/bin/sh
 # Install cager-mcp from a GitHub release into ~/.local/bin.
-#
-#   curl -fsSL https://raw.githubusercontent.com/necto-technologies/cager-mcp-releases/main/install.sh | sh
-#
-# Detects the platform, downloads cager-mcp-<target> and SHA256SUMS from the release, checks the binary against
-# SHA256SUMS and installs it. SHA256SUMS itself is signed keylessly (SHA256SUMS.bundle); the cosign command that
-# checks it is in README.md.
-#
-# Settings (environment):
-#   CAGER_MCP_VERSION   a tag such as v0.5.1 (default: the latest release)
-#   CAGER_MCP_BIN_DIR   where to install (default: ~/.local/bin)
-#   CAGER_MCP_BASE_URL  where the release assets are (default: the GitHub release of CAGER_MCP_VERSION)
 set -eu
 
-repo="necto-technologies/cager-mcp-releases"
+repo="cager-ai/cager-mcp-releases"
 bin_dir="${CAGER_MCP_BIN_DIR:-$HOME/.local/bin}"
 
 fail() { echo "install: $*" >&2; exit 1; }

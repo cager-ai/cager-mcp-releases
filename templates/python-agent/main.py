@@ -1,12 +1,3 @@
-"""Starter Cager agent: one model call through the Cager model gateway, then exit 0.
-
-In a run the platform mounts three files at /run/secrets/gateway: `api_key` (this run's own key), `endpoint` (the
-gateway's base URL, ending in /v1) and `model` (your workspace's model alias). The run has no other environment and no
-open internet; the gateway is the way out. Standard library only. The key is never printed.
-
-Local try-out: put the three files in a directory and set GATEWAY_DIR to it.
-"""
-
 import json
 import os
 import sys
