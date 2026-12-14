@@ -15,13 +15,15 @@ to `~/.local/bin`. Pin a version with `CAGER_MCP_VERSION=v0.6.1`.
 
 ## Verify the signature
 
-`SHA256SUMS` is signed keylessly with cosign by the release workflow of cager-ai/necto-mcp. Set `TAG` to the
-release you downloaded (for example `v0.6.1`):
+`SHA256SUMS` is signed keylessly with cosign by the release workflow of cager-ai/cager-mcp. Releases up to and
+including v0.6.1 were signed before the repository was renamed, by cager-ai/necto-mcp. Set `TAG` to the release
+you downloaded and `REPO` to the repository that signed it:
 
 ```sh
+TAG=v0.6.1 REPO=necto-mcp   # releases after v0.6.1: REPO=cager-mcp
 cosign verify-blob --bundle SHA256SUMS.bundle \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/cager-ai/necto-mcp/.github/workflows/release.yml@refs/tags/$TAG \
+  --certificate-identity https://github.com/cager-ai/$REPO/.github/workflows/release.yml@refs/tags/$TAG \
   SHA256SUMS
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
